@@ -2,13 +2,15 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>SocialFlow AI</title>
     
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#4f46e5" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SocialFlow" />
+    <link rel="apple-touch-icon" href="https://picsum.photos/192/192" />
     <link rel="manifest" href="/manifest.json" />
     
     <!-- Tailwind CSS -->
@@ -21,6 +23,12 @@
               primary: '#4f46e5',
               secondary: '#818cf8',
               dark: '#1e1b4b',
+            },
+            padding: {
+              'safe': 'env(safe-area-inset-bottom)',
+            },
+            height: {
+              'safe-nav': 'calc(4rem + env(safe-area-inset-bottom))',
             }
           }
         }
@@ -35,6 +43,21 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
       }
+      
+      /* Animation utilities */
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 0.5s ease-out forwards;
+      }
     </style>
   <script type="importmap">
 {
@@ -48,7 +71,20 @@
 }
 </script>
 </head>
-  <body class="bg-gray-50 text-gray-900 select-none">
+  <body class="bg-gray-50 text-gray-900 select-none pb-safe">
     <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(registration => {
+              console.log('SW registered: ', registration);
+            })
+            .catch(registrationError => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
   </body>
 </html>

@@ -42,18 +42,20 @@ export const Navigation: React.FC<NavigationProps> = ({ currentView, setView }) 
       </div>
 
       {/* Mobile Bottom Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t z-50 pb-safe">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t z-50 pb-safe shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
         <div className="flex justify-around items-center h-16">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => setView(item.id)}
-              className={`flex flex-col items-center justify-center w-full h-full transition-colors ${
-                currentView === item.id ? 'text-primary' : 'text-gray-400'
+              className={`flex flex-col items-center justify-center w-full h-full transition-all duration-200 ${
+                currentView === item.id ? 'text-primary scale-105' : 'text-gray-400 hover:text-gray-600'
               }`}
             >
               <item.icon size={24} strokeWidth={currentView === item.id ? 2.5 : 2} />
-              <span className="text-[10px] mt-1 font-medium">{item.label}</span>
+              <span className={`text-[10px] mt-1 font-medium ${currentView === item.id ? 'opacity-100' : 'opacity-70'}`}>
+                {item.label}
+              </span>
             </button>
           ))}
         </div>
