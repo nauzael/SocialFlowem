@@ -1,0 +1,5 @@
+{
+  "name": "SocialFlow AI",
+  "description": "Una PWA inteligente para automatizar, generar y planificar contenido de redes sociales utilizando Gemini AI.",
+  "requestFramePermissions": []
+}
